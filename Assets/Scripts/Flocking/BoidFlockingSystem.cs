@@ -16,10 +16,9 @@ namespace DotsFlocking
         public void OnCreate(ref SystemState state)
         {
             state.RequireForUpdate<BoidConfig>();
-            m_BoidQuery = state.GetEntityQuery(
-                ComponentType.ReadOnly<LocalTransform>(),
-                ComponentType.ReadOnly<Boid>()
-            );
+            m_BoidQuery = new EntityQueryBuilder(Allocator.Temp)
+                .WithAll<LocalTransform, Boid>()
+                .Build(ref state);
         }
 
         [BurstCompile]
